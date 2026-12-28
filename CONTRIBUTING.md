@@ -2,6 +2,11 @@
 
 Thanks for considering a contribution to `auth-web`.
 
+The [SweetRPG contribution policy](https://github.com/sweetrpg/.github/blob/master/CONTRIBUTING.md)
+applies to this repo. Read it first: it covers signing, commit messages, AI-assisted work, review,
+and credit. **All commits must be signed**, with a signature GitHub shows as Verified; we can't
+merge a PR without that. This file covers what is specific to `auth-web`.
+
 ## Branching
 
 This repo follows the sweetrpg platform's git-flow convention:
@@ -20,14 +25,6 @@ git push -u origin feature/my-change
 # open a PR: feature/my-change -> develop
 ```
 
-## Commit messages
-
-Use [Conventional Commits](https://www.conventionalcommits.org/):
-
-```
-<type>(<scope>): <description>
-```
-
 ## Running checks locally
 
 ```bash
@@ -36,15 +33,10 @@ swift test
 swift format lint --recursive --strict Sources Tests
 ```
 
-Requires `REDIS_HOST` unset (falls back to in-memory sessions) for a quick local run, or a local
-Redis for parity with the deployed environment. `ADMIN_API_URL` defaults to an in-cluster DNS
-name (see `AdminAPIConfig.swift`) - override it to point at a reachable admin-api instance for
-local development against real data.
-
-## Pull requests
-
-CI runs automatically on PRs targeting `develop`. Once checks pass and the PR is reviewed, it
-can be merged (auto-merge is enabled once required checks pass).
+Leave `REDIS_HOST` unset for a quick local run (in-memory sessions), or point it at a local Redis to
+match the deployed environment. Login needs `AUTH0_DOMAIN` and `AUTH0_CLIENT_ID`; without them it
+returns a 503. `ADMIN_API_URL` is optional and turns on the maintenance mode check. See
+`.env.example` for the terms settings.
 
 ## Releases
 
